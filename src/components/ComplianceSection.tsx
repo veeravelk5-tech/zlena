@@ -1,17 +1,23 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import {
-  COMPLIANCE_ITEMS,
+  AgencyProfile,
   ComplianceClassification,
+  getComplianceItems,
 } from '../data/strategyData';
 
-export const ComplianceSection: React.FC = () => {
+interface ComplianceSectionProps {
+  agencyProfile: AgencyProfile;
+}
+
+export const ComplianceSection: React.FC<ComplianceSectionProps> = ({ agencyProfile }) => {
   const [filter, setFilter] = useState<'All' | ComplianceClassification>('All');
+  const complianceItems = getComplianceItems(agencyProfile);
 
   const items =
     filter === 'All'
-      ? COMPLIANCE_ITEMS
-      : COMPLIANCE_ITEMS.filter((i) => i.classification === filter);
+      ? complianceItems
+      : complianceItems.filter((i) => i.classification === filter);
 
   const renderStatusLabel = (classification: ComplianceClassification) => {
     switch (classification) {
@@ -24,7 +30,7 @@ export const ComplianceSection: React.FC = () => {
         );
       case 'Conditional Statutory Requirement':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
             <Info className="w-3.5 h-3.5 shrink-0" />
             Conditional Statutory Requirement
           </span>
@@ -38,8 +44,8 @@ export const ComplianceSection: React.FC = () => {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-slate-500" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-stone-500" />
             Recommended Operational Best Practice
           </span>
         );
@@ -49,11 +55,11 @@ export const ComplianceSection: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <p className="text-xs font-medium text-sky-700">02. Compliance, GST &amp; Operations (India / TN)</p>
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+        <p className="text-xs font-medium text-teal-700">02. Compliance, GST &amp; Operations (India / TN)</p>
+        <h2 className="text-2xl font-bold text-stone-900 tracking-tight">
           Registrations, Tax Rules &amp; Operational Readiness
         </h2>
-        <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
+        <p className="text-sm text-stone-600 max-w-3xl leading-relaxed">
           India does not require a single central &ldquo;Travel Agency Licence&rdquo; to begin operating.
           Instead, compliance depends on your legal entity, commercial premises, annual turnover, and
           whether you bundle overseas tour packages. Each item below explicitly separates statutory
@@ -72,7 +78,7 @@ export const ComplianceSection: React.FC = () => {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-md w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-stone-100 rounded-md w-fit">
         {(
           [
             'All',
@@ -87,7 +93,7 @@ export const ComplianceSection: React.FC = () => {
             type="button"
             onClick={() => setFilter(tab)}
             className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
-              filter === tab ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              filter === tab ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'
             }`}
           >
             {tab === 'All' ? 'All Checkpoints' : tab}
@@ -97,34 +103,34 @@ export const ComplianceSection: React.FC = () => {
 
       <div className="space-y-4">
         {items.map((item) => (
-          <article key={item.id} className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+          <article key={item.id} className="bg-white border border-stone-200 rounded-lg p-5 space-y-3">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
-              <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
+              <h3 className="text-base font-semibold text-stone-900">{item.title}</h3>
               {renderStatusLabel(item.classification)}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 py-2.5 border-y border-slate-100 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 py-2.5 border-y border-stone-100 text-xs">
               <div>
-                <span className="text-slate-500 block">Authority / Portal</span>
-                <span className="font-medium text-slate-800">{item.authority}</span>
+                <span className="text-stone-500 block">Authority / Portal</span>
+                <span className="font-medium text-stone-800">{item.authority}</span>
               </div>
               <div>
-                <span className="text-slate-500 block">Estimated Cost</span>
-                <span className="font-mono-num font-medium text-slate-800">{item.estimatedCostInr}</span>
+                <span className="text-stone-500 block">Estimated Cost</span>
+                <span className="font-mono-num font-medium text-stone-800">{item.estimatedCostInr}</span>
               </div>
               <div>
-                <span className="text-slate-500 block">Typical Timeline</span>
-                <span className="font-mono-num font-medium text-slate-800">{item.timeline}</span>
+                <span className="text-stone-500 block">Typical Timeline</span>
+                <span className="font-mono-num font-medium text-stone-800">{item.timeline}</span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-700 leading-relaxed">{item.details}</p>
+            <p className="text-xs text-stone-700 leading-relaxed">{item.details}</p>
 
-            <div className="text-xs text-slate-600 pt-1">
-              <span className="font-semibold text-slate-900">Trigger: </span>
+            <div className="text-xs text-stone-600 pt-1">
+              <span className="font-semibold text-stone-900">Trigger: </span>
               {item.whenRequired}
-              <span className="mx-2 text-slate-300">|</span>
-              <span className="font-semibold text-sky-800">Next Action: </span>
+              <span className="mx-2 text-stone-300">|</span>
+              <span className="font-semibold text-teal-800">Next Action: </span>
               {item.actionStep}
             </div>
           </article>
